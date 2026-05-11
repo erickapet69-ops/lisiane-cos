@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisiane Cosmétique – Belle & Authentique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c3a;
+    --green-dark: #0e3b24;
+    --green-mid: #2a7a50;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --gold-pale: #f5e8c4;
+    --cream: #faf6ee;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Josefin Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(14, 59, 36, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0px;
+    text-decoration: none;
+  }
+
+  .nav-logo-svg {
+    height: 68px; width: auto;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.8);
+    font-size: 11px; letter-spacing: 3px; font-weight: 600;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--green-dark) !important;
+    padding: 10px 24px; border-radius: 2px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #2d6e47 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* decorative blob */
+  .hero-blob {
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px;
+    background: rgba(201,168,76,0.12);
+    border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
+    animation: blob 8s ease-in-out infinite;
+  }
+  .hero-blob2 {
+    position: absolute; left: -80px; bottom: -50px;
+    width: 350px; height: 350px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+    animation: blob 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes blob {
+    0%,100% { border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%; }
+    50% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px; max-width: 700px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold); font-size: 10px;
+    letter-spacing: 5px; font-weight: 600;
+    padding: 6px 20px; margin-bottom: 28px;
+    animation: fadeUp 1.2s ease 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 8vw, 96px);
+    font-weight: 300; line-height: 1;
+    color: var(--white);
+    animation: fadeUp 1.2s ease 0.4s both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.7);
+    margin: 24px 0 40px;
+    line-height: 2;
+    animation: fadeUp 1.2s ease 0.6s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px;
+    animation: fadeUp 1.2s ease 0.8s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--green-dark);
+    padding: 14px 36px; font-size: 11px;
+    letter-spacing: 3px; font-weight: 700;
+    border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: var(--white);
+    padding: 14px 36px; font-size: 11px;
+    letter-spacing: 3px; font-weight: 600;
+    background: transparent; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); background: rgba(201,168,76,0.1);
+  }
+
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 60px; z-index: 2;
+    display: flex; gap: 48px;
+    animation: fadeUp 1.2s ease 1s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.5); margin-top: 4px;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 5px; color: var(--gold);
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--green-dark);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .gold-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin: 24px 0;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: linear-gradient(135deg, var(--green), var(--green-mid));
+    border-radius: 4px;
+    padding: 60px 50px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 50%;
+  }
+  .about-card::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .about-card-icon {
+    width: 56px; height: 56px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px; font-size: 24px;
+  }
+
+  .about-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; margin-bottom: 16px;
+  }
+  .about-card p {
+    font-size: 12px; letter-spacing: 1px;
+    line-height: 2; opacity: 0.8;
+  }
+
+  .about-float {
+    position: absolute; bottom: -30px; right: -30px;
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 24px 28px; text-align: center;
+    z-index: 2;
+  }
+  .about-float-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; line-height: 1;
+  }
+  .about-float-text { font-size: 9px; letter-spacing: 2px; font-weight: 700; }
+
+  .about-text p {
+    font-size: 14px; line-height: 2; color: #555;
+    margin-bottom: 20px;
+  }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-top: 32px;
+  }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .feature-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); margin-top: 6px; flex-shrink: 0;
+  }
+  .feature-text { font-size: 12px; letter-spacing: 1px; color: #666; line-height: 1.6; }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .services-header { margin-bottom: 60px; }
+  .services-header .gold-line { margin: 24px auto; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: rgba(201,168,76,0.15);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 50px 40px;
+    text-align: left;
+    transition: background 0.4s, transform 0.4s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.4s ease;
+  }
+  .service-card:hover::after { width: 100%; }
+  .service-card:hover { background: var(--green-dark); transform: translateY(-4px); }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.3); }
+  .service-card:hover .service-title { color: var(--white); }
+  .service-card:hover .service-desc { color: rgba(255,255,255,0.6); }
+  .service-card:hover .service-icon-wrap { border-color: rgba(201,168,76,0.4); }
+  .service-card:hover .service-icon-wrap svg path, 
+  .service-card:hover .service-icon-wrap svg circle { stroke: var(--gold); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300;
+    color: rgba(26,92,58,0.08); line-height: 1;
+    position: absolute; top: 20px; right: 30px;
+    transition: color 0.4s;
+  }
+
+  .service-icon-wrap {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    transition: border-color 0.4s;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--green-dark); margin-bottom: 14px;
+    transition: color 0.4s;
+  }
+
+  .service-desc {
+    font-size: 12px; line-height: 2; color: #888;
+    letter-spacing: 0.5px; transition: color 0.4s;
+  }
+
+  /* ─── PRODUITS ─── */
+  #products {
+    background: var(--white);
+  }
+
+  .products-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 60px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+
+  .product-img {
+    height: 260px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.3));
+  }
+
+  .product-badge {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    background: var(--gold); color: var(--green-dark);
+    font-size: 8px; letter-spacing: 2px; font-weight: 700;
+    padding: 4px 10px;
+  }
+
+  .product-info { padding: 20px 20px 24px; }
+
+  .product-cat {
+    font-size: 9px; letter-spacing: 3px; color: var(--gold);
+    font-weight: 600; margin-bottom: 8px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    font-size: 13px; font-weight: 700;
+    color: var(--green); letter-spacing: 1px;
+  }
+
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: rgba(14,59,36,0.9);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+
+  .product-overlay-btn {
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 12px 28px; font-size: 10px; letter-spacing: 3px;
+    font-weight: 600; background: transparent; cursor: pointer;
+    font-family: 'Josefin Sans', sans-serif;
+    transition: background 0.3s;
+  }
+  .product-overlay-btn:hover { background: var(--gold); color: var(--green-dark); }
+
+  /* ─── BANNER ─── */
+  #banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    padding: 80px 60px;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  #banner::before {
+    content: '';
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 400px; height: 400px;
+    background: rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+
+  .banner-text { position: relative; z-index: 1; }
+
+  .banner-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px); font-weight: 300;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .banner-text h2 em { font-style: italic; color: var(--gold); }
+  .banner-text p {
+    font-size: 12px; letter-spacing: 1px; color: rgba(255,255,255,0.6);
+    line-height: 2; max-width: 500px;
+  }
+
+  .banner-action { position: relative; z-index: 1; flex-shrink: 0; }
+
+  /* ─── TEMOIGNAGES ─── */
+  #testimonials {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .testimonials-header { margin-bottom: 60px; }
+  .testimonials-header .gold-line { margin: 24px auto; }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+
+  .testi-card {
+    background: var(--white);
+    padding: 40px 36px;
+    text-align: left;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testi-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; }
+
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: #555; line-height: 1.8; margin-bottom: 28px;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold);
+  }
+  .testi-name { font-size: 12px; letter-spacing: 2px; font-weight: 600; color: var(--green-dark); }
+  .testi-date { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px); font-weight: 300;
+    color: var(--green-dark); margin-bottom: 20px;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--gold); }
+
+  .contact-info p {
+    font-size: 13px; line-height: 2; color: #777; margin-bottom: 36px;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--gold);
+    background: var(--cream);
+  }
+  .contact-icon { font-size: 18px; }
+  .contact-item-label { font-size: 9px; letter-spacing: 3px; color: var(--gold); font-weight: 600; }
+  .contact-item-val { font-size: 13px; color: var(--green-dark); font-weight: 600; margin-top: 2px; }
+
+  .contact-social {
+    display: flex; gap: 12px; margin-top: 28px;
+  }
+  .social-btn {
+    width: 44px; height: 44px;
+    background: var(--green-dark); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .social-btn:hover { background: var(--gold); color: var(--green-dark); }
+
+  .contact-form { padding-top: 10px; }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block; font-size: 10px; letter-spacing: 3px;
+    color: var(--green); margin-bottom: 8px; font-weight: 600;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    border: 1px solid #e0d8c8; background: var(--cream);
+    padding: 14px 16px; font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px; color: var(--text-dark);
+    outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-dark);
+    padding: 60px 60px 30px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-brand p {
+    font-size: 12px; line-height: 2; opacity: 0.7; margin-top: 16px; max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 4px; color: var(--gold);
+    font-weight: 600; margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    text-decoration: none; color: rgba(255,255,255,0.6);
+    font-size: 12px; letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding-top: 28px;
+    font-size: 11px; opacity: 0.5;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    #hero { padding-top: 70px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { right: 24px; bottom: 32px; gap: 28px; }
+    .stat-num { font-size: 32px; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    #banner { flex-direction: column; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-svg" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ══ ICÔNE DORÉE ══ -->
+      <!-- Grande courbe principale : descend de haut (centre de la spirale) vers le bas en J -->
+      <path d="M 74 18 C 72 28 68 42 62 56 C 57 68 52 76 50 86"
+            stroke="#c9a84c" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <!-- Spirale / boucle en haut : cercle intérieur -->
+      <path d="M 74 18 C 82 10 96 10 100 20 C 104 30 96 40 86 38 C 78 36 72 28 76 20 C 79 13 88 13 90 20 C 92 26 86 30 82 26"
+            stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <!-- Vague haute : longue, part de la spirale vers la gauche -->
+      <path d="M 68 38 C 58 32 44 34 32 40 C 22 45 14 52 10 58"
+            stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <!-- Vague médiane -->
+      <path d="M 62 52 C 50 46 36 48 24 55 C 16 60 10 66 8 72"
+            stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <!-- Vague basse -->
+      <path d="M 56 65 C 46 60 34 62 22 70 C 15 75 10 80 8 86"
+            stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <!-- ══ TEXTE ══ -->
+      <!-- LISIANE : grand, serif, blanc, espacé -->
+      <text x="112" y="68"
+            font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+            font-size="52"
+            font-weight="600"
+            fill="#ffffff"
+            letter-spacing="2">LISIANE</text>
+
+      <!-- Cosmétique : centré sous LISIANE, plus petit -->
+      <text x="148" y="90"
+            font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+            font-size="19"
+            font-weight="400"
+            fill="#ffffff"
+            letter-spacing="5">Cosmétique</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À PROPOS</a></li>
+    <li><a href="#services">SERVICES</a></li>
+    <li><a href="#products">PRODUITS</a></li>
+    <li><a href="#testimonials">AVIS</a></li>
+    <li><a href="#contact" class="nav-cta">NOUS CONTACTER</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">COSMÉTIQUE DE LUXE AFRICAIN</div>
+    <h1 class="hero-title">
+      Belle<br>
+      <em>& Authen-<br>tique</em>
+    </h1>
+    <p class="hero-subtitle">
+      Produits cosmétiques · Accessoires de Luxe<br>
+      Traitement et Vente de mèches
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">DÉCOUVRIR NOS PRODUITS</a>
+      <a href="#contact" class="btn-outline">NOUS CONTACTER</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">CLIENTES SATISFAITES</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">PRODUITS AUTHENTIQUES</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">ANNÉES D'EXPERTISE</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── À PROPOS ─── -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-card">
+      <div class="about-card-icon">✦</div>
+      <h3>Notre Engagement<br>envers la Beauté</h3>
+      <p>Chez Lisiane Cosmétique, nous croyons que chaque femme mérite de sublimer sa beauté naturelle avec des produits de qualité irréprochable, soigneusement sélectionnés pour mettre en valeur l'authenticité africaine.</p>
+    </div>
+    <div class="about-float">
+      <div class="about-float-num">100%</div>
+      <div class="about-float-text">QUALITÉ GARANTIE</div>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <div class="section-label">À PROPOS DE NOUS</div>
+    <h2 class="section-title">Une boutique au <em>cœur</em><br>de votre beauté</h2>
+    <div class="gold-line"></div>
+    <p>Lisiane Cosmétique est votre destination privilégiée pour des produits de beauté haut de gamme, des accessoires luxueux et des soins capillaires adaptés à la beauté africaine et métisse.</p>
+    <p>Nous proposons une sélection rigoureuse de cosmétiques, des mèches de qualité et des accessoires de luxe pour sublimer votre beauté naturelle au quotidien.</p>
+
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Produits soigneusement sélectionnés</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Accessoires de luxe authentiques</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Traitement capillaire professionnel</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Conseils personnalisés</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Livraison rapide & soignée</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <div class="feature-text">Service clientèle premium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">CE QUE NOUS OFFRONS</div>
+    <h2 class="section-title">Nos <em>Services</em></h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z" stroke="#c9a84c" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-title">Produits Cosmétiques</div>
+      <div class="service-desc">Soins du visage, du corps et maquillage de qualité premium, spécialement formulés pour sublimer les peaux noires et métisses.</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 17l10 5 10-5" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 12l10 5 10-5" stroke="#c9a84c" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-title">Accessoires de Luxe</div>
+      <div class="service-desc">Une sélection exclusive d'accessoires beauté haut de gamme pour compléter et sublimer votre routine beauté au quotidien.</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M17 8C17 5.24 14.76 3 12 3S7 5.24 7 8c0 2.43 1.68 4.47 3.94 5.02V21h2v-7.98C15.32 12.47 17 10.43 17 8z" stroke="#c9a84c" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-title">Vente de Mèches</div>
+      <div class="service-desc">Large choix de mèches naturelles et synthétiques de qualité supérieure pour toutes les coiffures et tous les styles.</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 20h9" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke="#c9a84c" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-title">Traitement Capillaire</div>
+      <div class="service-desc">Soins et traitements capillaires professionnels adaptés aux cheveux afro et crépu pour des cheveux sains et brillants.</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="#c9a84c" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-title">Conseils Beauté</div>
+      <div class="service-desc">Accompagnement personnalisé et conseils d'experts pour trouver les produits adaptés à votre type de peau et vos besoins.</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 5l7 7-7 7" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-title">Livraison à Domicile</div>
+      <div class="service-desc">Service de livraison rapide et sécurisé pour que vous receviez vos produits préférés directement chez vous, où que vous soyez.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUITS ─── -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-label">NOTRE CATALOGUE</div>
+      <h2 class="section-title">Produits <em>Phares</em></h2>
+    </div>
+    <a href="#contact" class="btn-primary">VOIR TOUT →</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        🌿
+        <div class="product-badge">BESTSELLER</div>
+      </div>
+      <div class="product-overlay">
+        <button class="product-overlay-btn">COMMANDER</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">SOIN VISAGE</div>
+        <div class="product-name">Crème Éclat Naturel</div>
+        <div class="product-price">À partir de 15 000 FCFA</div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #8b5e3c, #c9956a)">
+        💆
+        <div class="product-badge">NOUVEAU</div>
+      </div>
+      <div class="product-overlay">
+        <button class="product-overlay-btn">COMMANDER</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">SOIN CORPS</div>
+        <div class="product-name">Huile Précieuse Corps</div>
+        <div class="product-price">À partir de 12 000 FCFA</div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #2a3a2a, #4a6a4a)">
+        💫
+      </div>
+      <div class="product-overlay">
+        <button class="product-overlay-btn">COMMANDER</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">MÈCHES</div>
+        <div class="product-name">Mèches Naturelles Premium</div>
+        <div class="product-price">À partir de 8 000 FCFA</div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #5c3a1a, #c9a84c)">
+        ✨
+        <div class="product-badge">LUXE</div>
+      </div>
+      <div class="product-overlay">
+        <button class="product-overlay-btn">COMMANDER</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">ACCESSOIRES</div>
+        <div class="product-name">Kit Beauté Signature</div>
+        <div class="product-price">À partir de 25 000 FCFA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BANNER ─── -->
+<div id="banner">
+  <div class="banner-text reveal">
+    <h2>Vivez l'expérience <em>Lisiane</em></h2>
+    <p>Rejoignez notre communauté de femmes qui embrassent leur beauté naturelle. Commandez en ligne ou suivez-nous sur nos réseaux sociaux pour découvrir nos nouveautés.</p>
+  </div>
+  <div class="banner-action reveal">
+    <a href="#contact" class="btn-primary" style="font-size:11px; letter-spacing:3px;">COMMANDER MAINTENANT</a>
+  </div>
+</div>
+
+<!-- ─── TÉMOIGNAGES ─── -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">ELLES NOUS FONT CONFIANCE</div>
+    <h2 class="section-title">Avis de nos <em>Clientes</em></h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Des produits d'une qualité exceptionnelle ! Ma peau n'a jamais été aussi lumineuse. Je recommande vivement Lisiane Cosmétique à toutes mes amies."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">AÏSSATOU M.</div>
+          <div class="testi-date">Cliente fidèle depuis 2 ans</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Les mèches sont d'une qualité incomparable et le service est toujours impeccable. Lisiane Cosmétique, c'est LA référence beauté pour moi !"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div>
+          <div class="testi-name">FATOUMATA D.</div>
+          <div class="testi-date">Cliente depuis 1 an</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Service client exceptionnel et produits authentiques. Les conseils de Lisiane m'ont aidée à trouver exactement ce dont ma peau avait besoin."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">MARIAMA K.</div>
+          <div class="testi-date">Nouvelle cliente</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label">CONTACTEZ-NOUS</div>
+    <h2>Parlons de votre <em>beauté</em></h2>
+    <div class="gold-line"></div>
+    <p>N'hésitez pas à nous contacter pour toute question sur nos produits, pour passer une commande ou pour bénéficier d'un conseil beauté personnalisé.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-item-label">TÉLÉPHONE / WHATSAPP</div>
+          <div class="contact-item-val">Contactez-nous sur nos réseaux</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">BOUTIQUE</div>
+          <div class="contact-item-val">Retrouvez-nous en ligne</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">DISPONIBILITÉ</div>
+          <div class="contact-item-val">Lun – Sam : 8h – 20h</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-social">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">📷</a>
+      <a href="#" class="social-btn">♪</a>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>VOTRE PRÉNOM</label>
+        <input type="text" placeholder="Marie">
+      </div>
+      <div class="form-group">
+        <label>VOTRE NOM</label>
+        <input type="text" placeholder="Dupont">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>EMAIL</label>
+      <input type="email" placeholder="marie@exemple.com">
+    </div>
+    <div class="form-group">
+      <label>SUJET</label>
+      <select>
+        <option value="">Sélectionnez un sujet…</option>
+        <option>Commande de produits cosmétiques</option>
+        <option>Commande de mèches</option>
+        <option>Accessoires de luxe</option>
+        <option>Conseil beauté personnalisé</option>
+        <option>Traitement capillaire</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>VOTRE MESSAGE</label>
+      <textarea placeholder="Décrivez votre demande ou les produits qui vous intéressent…"></textarea>
+    </div>
+    <button class="btn-primary" onclick="alert('Merci ! Nous vous répondrons très bientôt. 💛')" style="width:100%; text-align:center;">
+      ENVOYER LE MESSAGE
+    </button>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <svg viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:60px; width:auto;">
+        <path d="M 74 18 C 72 28 68 42 62 56 C 57 68 52 76 50 86" stroke="#c9a84c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 74 18 C 82 10 96 10 100 20 C 104 30 96 40 86 38 C 78 36 72 28 76 20 C 79 13 88 13 90 20 C 92 26 86 30 82 26" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 68 38 C 58 32 44 34 32 40 C 22 45 14 52 10 58" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 62 52 C 50 46 36 48 24 55 C 16 60 10 66 8 72" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 56 65 C 46 60 34 62 22 70 C 15 75 10 80 8 86" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="112" y="68" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="52" font-weight="600" fill="#ffffff" letter-spacing="2">LISIANE</text>
+        <text x="148" y="90" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="19" font-weight="400" fill="#ffffff" letter-spacing="5">Cosmétique</text>
+      </svg>
+      <p>Votre destination beauté pour des produits cosmétiques authentiques, des accessoires de luxe et des mèches de qualité premium.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>NAVIGATION</h4>
+      <ul>
+        <li><a href="#about">À Propos</a></li>
+        <li><a href="#services">Nos Services</a></li>
+        <li><a href="#products">Produits</a></li>
+        <li><a href="#testimonials">Témoignages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>PRODUITS</h4>
+      <ul>
+        <li><a href="#">Soins Visage</a></li>
+        <li><a href="#">Soins Corps</a></li>
+        <li><a href="#">Mèches Naturelles</a></li>
+        <li><a href="#">Mèches Synthétiques</a></li>
+        <li><a href="#">Accessoires Luxe</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>RÉSEAUX SOCIAUX</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Lisiane Cosmétique · Tous droits réservés · Kapet Eric Ing. IT - Réseau - Design</span>
+    <span>Belle & Authentique ✦</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
